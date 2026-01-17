@@ -1,0 +1,179 @@
+<div class="dashboard-container">
+  <h1>Company Recruiter Dashboard</h1>
+
+  <mat-tab-group>
+    <!-- Post New Job Tab -->
+    <mat-tab label="Post New Job">
+      <mat-card class="form-card">
+        <mat-card-header>
+          <mat-card-title>Post a New Job Opening</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <form [formGroup]="jobForm" (ngSubmit)="postJob()">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Job Title</mat-label>
+              <input matInput formControlName="title" required>
+              <mat-error *ngIf="jobForm.get('title')?.hasError('required')">
+                Title is required
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Company Name</mat-label>
+              <input matInput formControlName="company" required>
+              <mat-error *ngIf="jobForm.get('company')?.hasError('required')">
+                Company name is required
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Location</mat-label>
+              <input matInput formControlName="location" required>
+              <mat-error *ngIf="jobForm.get('location')?.hasError('required')">
+                Location is required
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Salary (Annual)</mat-label>
+              <input matInput formControlName="salary" type="number" required>
+              <mat-error *ngIf="jobForm.get('salary')?.hasError('required')">
+                Salary is required
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Experience Required</mat-label>
+              <input matInput formControlName="experience" required>
+              <mat-error *ngIf="jobForm.get('experience')?.hasError('required')">
+                Experience is required
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Job Description</mat-label>
+              <textarea matInput formControlName="description" rows="5" required></textarea>
+              <mat-error *ngIf="jobForm.get('description')?.hasError('required')">
+                Description is required
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Posted Date</mat-label>
+              <input matInput [matDatepicker]="picker" formControlName="postedDate">
+              <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+              <mat-datepicker #picker></mat-datepicker>
+            </mat-form-field>
+
+            <button
+              mat-raised-button
+              color="accent"
+              type="submit"
+              [disabled]="!jobForm.valid">
+              Post Job
+            </button>
+          </form>
+        </mat-card-content>
+      </mat-card>
+    </mat-tab>
+
+    <!-- View Jobs Tab -->
+    <mat-tab label="My Jobs">
+      <mat-card class="table-card">
+        <mat-card-header>
+          <mat-card-title>Your Posted Jobs</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <table mat-table [dataSource]="jobs" class="jobs-table">
+            <!-- Title Column -->
+            <ng-container matColumnDef="title">
+              <th mat-header-cell *matHeaderCellDef>Job Title</th>
+              <td mat-cell *matCellDef="let job">{{ job.title }}</td>
+            </ng-container>
+
+            <!-- Company Column -->
+            <ng-container matColumnDef="company">
+              <th mat-header-cell *matHeaderCellDef>Company</th>
+              <td mat-cell *matCellDef="let job">{{ job.company }}</td>
+            </ng-container>
+
+            <!-- Location Column -->
+            <ng-container matColumnDef="location">
+              <th mat-header-cell *matHeaderCellDef>Location</th>
+              <td mat-cell *matCellDef="let job">{{ job.location }}</td>
+            </ng-container>
+
+            <!-- Salary Column -->
+            <ng-container matColumnDef="salary">
+              <th mat-header-cell *matHeaderCellDef>Salary</th>
+              <td mat-cell *matCellDef="let job">₹{{ job.salary | number }}</td>
+            </ng-container>
+
+            <!-- Actions Column -->
+            <ng-container matColumnDef="actions">
+              <th mat-header-cell *matHeaderCellDef>Actions</th>
+              <td mat-cell *matCellDef="let job">
+                <button
+                  mat-raised-button
+                  color="warn"
+                  (click)="deleteJob(job.id)">
+                  Delete
+                </button>
+              </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+          </table>
+          <div *ngIf="jobs.length === 0" class="no-data">
+            No jobs posted yet. Create one in the "Post New Job" tab!
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </mat-tab>
+
+    <!-- Applications Tab -->
+    <mat-tab label="Applications">
+      <mat-card class="table-card">
+        <mat-card-header>
+          <mat-card-title>Job Applications</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <table mat-table [dataSource]="applications" class="applications-table">
+            <!-- Job ID Column -->
+            <ng-container matColumnDef="jobId">
+              <th mat-header-cell *matHeaderCellDef>Job ID</th>
+              <td mat-cell *matCellDef="let app">{{ app.jobId }}</td>
+            </ng-container>
+
+            <!-- Applicant ID Column -->
+            <ng-container matColumnDef="applicantId">
+              <th mat-header-cell *matHeaderCellDef>Applicant ID</th>
+              <td mat-cell *matCellDef="let app">{{ app.applicantId }}</td>
+            </ng-container>
+
+            <!-- Applied Date Column -->
+            <ng-container matColumnDef="appliedDate">
+              <th mat-header-cell *matHeaderCellDef>Applied Date</th>
+              <td mat-cell *matCellDef="let app">{{ app.appliedDate | date }}</td>
+            </ng-container>
+
+            <!-- Actions Column -->
+            <ng-container matColumnDef="actions">
+              <th mat-header-cell *matHeaderCellDef>Actions</th>
+              <td mat-cell *matCellDef="let app">
+                <button mat-raised-button color="primary">View</button>
+              </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="applicationColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: applicationColumns;"></tr>
+          </table>
+          <div *ngIf="applications.length === 0" class="no-data">
+            No applications yet.
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </mat-tab>
+  </mat-tab-group>
+</div>

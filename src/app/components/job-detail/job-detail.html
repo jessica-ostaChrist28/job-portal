@@ -1,0 +1,23 @@
+<div *ngIf="job; else loading" class="job-detail-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>{{ job.title }}</mat-card-title>
+      <mat-card-subtitle>{{ job.company }} | {{ job.location }}</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="job-details">
+        <p><strong>Description:</strong> {{ job.description }}</p>
+        <p><strong>Experience Required:</strong> {{ job.experience }}</p>
+        <p><strong>Salary:</strong> ₹{{ job.salary | number }}</p>
+        <p><strong>Posted Date:</strong> {{ job.postedDate | date }}</p>
+      </div>
+    </mat-card-content>
+    <mat-card-actions>
+      <button mat-raised-button color="accent" (click)="applyForJob()">Apply Now</button>
+      <button mat-stroked-button (click)="goBack()">Back</button>
+    </mat-card-actions>
+  </mat-card>
+</div>
+<ng-template #loading>
+  <div class="loading">Loading job details...</div>
+</ng-template>

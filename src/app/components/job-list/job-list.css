@@ -1,0 +1,31 @@
+.job-list-container {
+  max-width: 1000px;
+  margin: 20px auto;
+  padding: 20px;
+}
+
+mat-card {
+  margin-bottom: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.3s ease;
+}
+
+mat-card:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+mat-card h2 {
+  margin: 0 0 10px 0;
+  font-size: 20px;
+  color: #333;
+}
+
+mat-card p {
+  margin: 5px 0;
+  color: #666;
+  font-size: 14px;
+}
+
+button {
+  margin-top: 10px;
+}

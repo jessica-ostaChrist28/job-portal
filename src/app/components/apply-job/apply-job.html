@@ -1,0 +1,74 @@
+<div class="apply-container">
+  <div *ngIf="successMessage" class="success-message">
+    {{ successMessage }}
+  </div>
+
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Apply for Job</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div *ngIf="job" class="job-info">
+        <p><strong>Position:</strong> {{ job.title }}</p>
+        <p><strong>Company:</strong> {{ job.company }}</p>
+      </div>
+
+      <form [formGroup]="applyForm" (ngSubmit)="submitApplication()">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Full Name</mat-label>
+          <input matInput formControlName="name" required>
+          <mat-error *ngIf="applyForm.get('name')?.hasError('required')">
+            Name is required
+          </mat-error>
+          <mat-error *ngIf="applyForm.get('name')?.hasError('minlength')">
+            Name must be at least 3 characters
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Email</mat-label>
+          <input matInput formControlName="email" type="email" required>
+          <mat-error *ngIf="applyForm.get('email')?.hasError('required')">
+            Email is required
+          </mat-error>
+          <mat-error *ngIf="applyForm.get('email')?.hasError('email')">
+            Please enter a valid email
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Years of Experience</mat-label>
+          <input matInput formControlName="experience" type="number" required>
+          <mat-error *ngIf="applyForm.get('experience')?.hasError('required')">
+            Experience is required
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Resume/Cover Letter</mat-label>
+          <textarea matInput formControlName="resume" rows="5" required></textarea>
+          <mat-error *ngIf="applyForm.get('resume')?.hasError('required')">
+            Resume is required
+          </mat-error>
+        </mat-form-field>
+
+        <div class="button-group">
+          <button
+            mat-raised-button
+            color="accent"
+            type="submit"
+            [disabled]="!applyForm.valid || submitting">
+            {{ submitting ? 'Submitting...' : 'Submit Application' }}
+          </button>
+          <button
+            mat-stroked-button
+            type="button"
+            (click)="goBack()">
+            Back
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

@@ -1,0 +1,53 @@
+{
+  "jobs": [
+    {
+      "id": 1,
+      "title": "Frontend Developer",
+      "company": "Google",
+      "location": "Bangalore",
+      "salary": 800000,
+      "experience": "2+ years",
+      "description": "We are looking for an experienced Angular developer with strong TypeScript knowledge to join our team. You will work on cutting-edge web applications.",
+      "postedDate": "2024-01-01"
+    },
+    {
+      "id": 2,
+      "title": "Backend Developer",
+      "company": "Microsoft",
+      "location": "Hyderabad",
+      "salary": 900000,
+      "experience": "3+ years",
+      "description": "Join our backend team to build scalable APIs and microservices. Must have experience with Node.js and cloud technologies.",
+      "postedDate": "2024-01-05"
+    },
+    {
+      "id": 3,
+      "title": "Full Stack Developer",
+      "company": "Amazon",
+      "location": "Pune",
+      "salary": 1000000,
+      "experience": "2+ years",
+      "description": "We need a full stack developer proficient in both frontend and backend technologies to build innovative solutions.",
+      "postedDate": "2024-01-10"
+    }
+  ],
+  "applicants": [],
+  "applications": [],
+  "companies": [
+    {
+      "id": 1,
+      "name": "Google",
+      "email": "recruit@google.com"
+    },
+    {
+      "id": 2,
+      "name": "Microsoft",
+      "email": "recruit@microsoft.com"
+    },
+    {
+      "id": 3,
+      "name": "Amazon",
+      "email": "recruit@amazon.com"
+    }
+  ]
+}
